@@ -25,37 +25,35 @@ localStorage.setItem("name", name);
     const savedName = localStorage.getItem("name") || name;
     const savedAge = Number(localStorage.getItem("age"));
     const ageInMonths = calculateAgeInMonths(savedAge);
-document.getElementById("greeting").textContent = `Hello, ${savedName}! Welcome to your personalized page.`;
-document.getElementById("monthsDisplay").textContent = `Your age in months is ${ageInMonths} months.`;
+document.getElementById("greeting").textContent = "Hello, " + savedName + "! Welcome to your personalized page.";
+document.getElementById("monthsDisplay").textContent ="Your age in months is " + ageInMonths + " months.";
 const accessEl = document.getElementById("accessMessage");
-    if (savedAge > 18) {
-        accessEl.textContent = `${savedName} (age ${savedAge}): You can access adult content.`;
+if (savedAge >= 18) {
+        accessEl.textContent =
+            savedName + " (age " + savedAge + "): You are an adult.";
     } else {
-        accessEl.textContent = `${savedName} (age ${savedAge}): You are too young for adult content.`;
+        accessEl.textContent =
+            savedName + " (age " + savedAge + "): You are too young for adult content.";
     }
-const messageContainer = document.getElementById("message");
+var messageContainer = document.getElementById("message");
     messageContainer.innerHTML = "";
-    const quote = "Keep building, keep learning, and stay consistent.";
+    var quote = "Keep building, keep learning, and stay consistent.";
 
     for (let i = 1; i <= 5; i++) {
         const quoteLine = document.createElement("p");
-        quoteLine.textContent = `${i}. ${quote} — ${savedName}`;
+        quoteLine.textContent = i + ". " + quote + " - " + savedName;
         messageContainer.appendChild(quoteLine);
     }
 }
 document.getElementById("profileForm").addEventListener("submit", display);
-window.addEventListener("DOMContentLoaded", () => {
-    const savedName = localStorage.getItem("name");
-    const savedAge = localStorage.getItem("age");
+window.onload = function () {
+    var savedName = localStorage.getItem("name") || "";
+    var savedAge = localStorage.getItem("age") || "";
 
-    if (savedName) {
-        document.getElementById("name").value = savedName;
-    }
-    if (savedAge !== null && savedAge !== "") {
-        document.getElementById("age").value = savedAge;
-    }
+    document.getElementById("name").value = savedName;
+    document.getElementById("age").value = savedAge;
 
-    if (savedName && savedAge !== null && savedAge !== "") {
+   if (savedName !== "" && savedAge !== "" && !isNaN(Number(savedAge))) {
         display();
     }
-});
+};
