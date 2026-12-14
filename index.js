@@ -13,8 +13,18 @@ if (!nameInput.checkValidity() || !ageInput.checkValidity()) {
         ageInput.reportValidity();
         return;
     }
+const name = nameInput.value.trim();
+    const age = Number(ageInput.value);
 
+    if (name === "" || Number.isNaN(age)) {
+        return;
+    }
+localStorage.setItem("name", name);
+    localStorage.setItem("age", String(age));
 
+    const savedName = localStorage.getItem("name") || name;
+    const savedAge = Number(localStorage.getItem("age"));
+    const ageInMonths = calculateAgeInMonths(savedAge);
 
 
 
