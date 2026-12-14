@@ -27,6 +27,11 @@ localStorage.setItem("name", name);
     const ageInMonths = calculateAgeInMonths(savedAge);
 document.getElementById("greeting").textContent = `Hello, ${savedName}! Welcome to your personalized page.`;
 document.getElementById("monthsDisplay").textContent = `Your age in months is ${ageInMonths} months.`;
-
+const accessEl = document.getElementById("accessMessage");
+    if (savedAge > 18) {
+        accessEl.textContent = `${savedName} (age ${savedAge}): You can access adult content.`;
+    } else {
+        accessEl.textContent = `${savedName} (age ${savedAge}): You are too young for adult content.`;
+    }
 
 }
