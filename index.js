@@ -44,3 +44,18 @@ const messageContainer = document.getElementById("message");
     }
 }
 document.getElementById("profileForm").addEventListener("submit", display);
+window.addEventListener("DOMContentLoaded", () => {
+    const savedName = localStorage.getItem("name");
+    const savedAge = localStorage.getItem("age");
+
+    if (savedName) {
+        document.getElementById("name").value = savedName;
+    }
+    if (savedAge !== null && savedAge !== "") {
+        document.getElementById("age").value = savedAge;
+    }
+
+    if (savedName && savedAge !== null && savedAge !== "") {
+        display();
+    }
+});
