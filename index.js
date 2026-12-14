@@ -33,5 +33,13 @@ const accessEl = document.getElementById("accessMessage");
     } else {
         accessEl.textContent = `${savedName} (age ${savedAge}): You are too young for adult content.`;
     }
+const messageContainer = document.getElementById("message");
+    messageContainer.innerHTML = "";
+    const quote = "Keep building, keep learning, and stay consistent.";
 
+    for (let i = 1; i <= 5; i++) {
+        const quoteLine = document.createElement("p");
+        quoteLine.textContent = `${i}. ${quote} — ${savedName}`;
+        messageContainer.appendChild(quoteLine);
+    }
 }
