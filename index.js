@@ -8,4 +8,15 @@ function display(event) {
 
     const nameInput = document.getElementById("name");
     const ageInput = document.getElementById("age");
+if (!nameInput.checkValidity() || !ageInput.checkValidity()) {
+        nameInput.reportValidity();
+        ageInput.reportValidity();
+        return;
+    }
+
+
+
+
+
+
 }
