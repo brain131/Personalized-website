@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Webpage</title>
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<main class="page-container">
+        <form id="profileForm" class="form-card" novalidate>
+            <h1>Personalized Profile</h1>
+
+            <div class="input-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" placeholder="Enter your age" min="0" max="150" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Save &amp; Display</button>
+
+            <section class="output-section" aria-live="polite">
+                <p id="greeting" class="greeting"></p>
+                <p id="monthsDisplay" class="months-display"></p>
+                <p id="accessMessage" class="access-message"></p>
+                <div id="message" class="quotes-list"></div>
+            </section>
+        </form>
+    </main>
+
+</body>
+</html>
