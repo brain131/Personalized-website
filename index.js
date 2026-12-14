@@ -43,3 +43,4 @@ const messageContainer = document.getElementById("message");
         messageContainer.appendChild(quoteLine);
     }
 }
+document.getElementById("profileForm").addEventListener("submit", display);
