@@ -26,7 +26,7 @@ localStorage.setItem("name", name);
     const savedAge = Number(localStorage.getItem("age"));
     const ageInMonths = calculateAgeInMonths(savedAge);
 document.getElementById("greeting").textContent = `Hello, ${savedName}! Welcome to your personalized page.`;
-
+document.getElementById("monthsDisplay").textContent = `Your age in months is ${ageInMonths} months.`;
 
 
 }
